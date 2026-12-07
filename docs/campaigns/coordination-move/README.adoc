@@ -75,3 +75,9 @@ git apply /path/to/docs/campaigns/coordination-move/trope-particularity-workbenc
 The workbench's `(related …)` entries do not list `nextgen-particularity`. The
 patch does not add one; whether the family's deeds should list the coordinator
 as a related repository is for the owner.
+
+== Status (2026-12-07)
+
+Owner ruling: apply to the *workbench only*. The patch above was applied unchanged as draft PR
+https://github.com/hyperpolymath/trope-particularity-workbench/pull/86 (not merged here). No
+other family deed changes; the other readings in the table stand as recorded.

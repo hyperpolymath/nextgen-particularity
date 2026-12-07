@@ -51,7 +51,7 @@ state below is what the other repositories say about themselves, read on
 
 == Next steps
 
-. *The deed campaign.* Move `(ecosystem :coordination …)` in the family's deeds
+. *The deed campaign.* Applied for the workbench only, as draft PR trope-particularity-workbench#86 (owner ruling 2026-12-07; not yet merged). Originally: move `(ecosystem :coordination …)` in the family's deeds
   to `nextgen-particularity`. Patches are prepared, not applied, in
   `docs/campaigns/coordination-move/`; the owner applies them. Those repositories belong to other sessions.
 . *trope-studio's build threads.* The language server (Rust), structural
