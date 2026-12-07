@@ -1,0 +1,111 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= The trope-particularity family: map
+:toc:
+
+The map of the repositories this one coordinates, and how they connect. It
+describes; each repository's own deed, README and receipts decide. Hand-written
+(not generated), so it can drift: the date of the last reading is in the table
+heading.
+
+The workbench already draws the pipelines as an SVG:
+https://hyperpolymath.github.io/trope-particularity-workbench/trope-particularity-map.svg[pipeline map]
+(source `assets/trope-particularity-map.svg` in trope-particularity-workbench).
+It is linked here and not copied: the owner has not ruled on moving it. No
+SVG is generated in this repository.
+
+== Chains
+
+These are quoted from the workbench's deed (`(ecosystem :chain …)`), which the
+trope-checker deed repeats.
+
+[cols="1,4",options="header"]
+|===
+| Track | Chain
+
+| Vocabulary
+| trope-particularity-workbench → haec → trope-checker (verdict)
+
+| Store/query
+| haec → vocarium → hermeneia → trope-checker (verdict)
+
+| Editing (added by this repo, from the trope-studio brief)
+| haec produces Trope IR → trope-studio opens it, edits it, and calls trope-checker's core (compiled to WebAssembly) for verdicts
+|===
+
+Rules stated by the family and kept here:
+
+* trope-checker depends on nothing (HC-1); the workbench depends on nothing.
+* vocarium and hermeneia meet at the M2 `StoreProvider` adapter (vocarium ADR-0002: wire, do not link).
+* The workbench is the normative source of the effect names (HC-7).
+* trope-studio never re-implements the verdict; it calls trope-checker's core.
+
+== Repositories (as read 2026-12-02)
+
+[cols="2,1,1,3,2",options="header"]
+|===
+| Repository | Position | Kind | Consumes | Is consumed by
+
+| trope-particularity-workbench
+| foundation
+| vocabulary
+| nothing
+| haec, trope-checker, vocarium, hermeneia (effect names)
+
+| haec
+| language
+| language
+| the workbench's vocabulary
+| trope-checker (Trope IR), vocarium, trope-studio
+
+| trope-checker
+| trust boundary
+| verifier
+| Trope IR (`spec/trope-ir.adoc`, `schemas/trope-ir.schema.json`); nothing else (HC-1)
+| haec, vocarium (gate tool), hermeneia (`tropecheck-rs`), trope-studio (core as WebAssembly)
+
+| vocarium
+| store
+| database
+| haec output; pins trope-checker as a gate tool
+| hermeneia
+
+| hermeneia
+| query layer
+| query language
+| vocarium (via the M2 adapter); trope-checker for verdicts
+| none recorded
+
+| invariant-path
+| bridge
+| claim-path debugger
+| type, trope and sortal claims
+| none recorded here; cross-reference only
+
+| trope-studio
+| editors
+| editor and language server
+| Trope IR from haec; trope-checker's core
+| none yet
+|===
+
+"Consumes" and "Is consumed by" restate the `(related …)` entries in the
+family's deeds where they exist. haec, hermeneia and invariant-path carry no
+`*_chora.deed` on their default branch as read on 2026-12-02 (they keep older
+manifests), so their rows rest on their READMEs.
+
+== Coordination field in the family's deeds
+
+As read on 2026-12-02, `(ecosystem :coordination …)`:
+
+[cols="2,2,3",options="header"]
+|===
+| Repository | Value read | Note
+
+| trope-particularity-workbench | `trope-checker` | patch written
+| trope-checker | `standards` | not `trope-checker`; no one-line patch under the rule applied (see campaign README)
+| vocarium | no `:coordination` field in its `(ecosystem)` clause | none
+| haec, hermeneia, invariant-path | no chora deed read | none
+|===
+
+See link:../campaigns/coordination-move/README.adoc[the coordination-move campaign].

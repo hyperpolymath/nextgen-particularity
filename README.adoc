@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 // SPDX-FileCopyrightText: 2024-2026 Jonathan D.A. Jewell (hyperpolymath)
-= {{PROJECT_NAME}}
+= Nextgen Particularity
 :toc:
 :toc-placement: preamble
 
@@ -12,132 +12,140 @@ image:https://img.shields.io/badge/Provenance-Quantum--Safe-blueviolet[Quantum-S
 
 // ── Standard & quality gates ────────────────────────────────────────────────
 image:https://img.shields.io/badge/RSR-Rhodium_Standard-9C27B0[Rhodium Standard Repository,link="https://github.com/hyperpolymath/rhodium-standard-repositories"]
-image:https://img.shields.io/endpoint?url=https://{{OWNER}}.github.io/{{REPO}}/badges/k9.json[K9 conformance,link="https://github.com/{{OWNER}}/{{REPO}}/actions/workflows/dogfood-gate.yml"]
-image:https://www.bestpractices.dev/projects/{{OPENSSF_BP_ID}}/badge[OpenSSF Best Practices,link="https://www.bestpractices.dev/projects/{{OPENSSF_BP_ID}}"]
-image:https://api.scorecard.dev/projects/github.com/{{OWNER}}/{{REPO}}/badge[OpenSSF Scorecard,link="https://scorecard.dev/viewer/?uri=github.com/{{OWNER}}/{{REPO}}"]
-image:https://sonarcloud.io/api/project_badges/measure?project={{OWNER}}_{{REPO}}&metric=alert_status[SonarQube Quality Gate,link="https://sonarcloud.io/summary/new_code?id={{OWNER}}_{{REPO}}"]
-image:https://archive.softwareheritage.org/badge/origin/https://{{FORGE}}/{{OWNER}}/{{REPO}}/[Archived in Software Heritage,link="https://archive.softwareheritage.org/browse/origin/?origin_url=https://{{FORGE}}/{{OWNER}}/{{REPO}}"]
+image:https://img.shields.io/endpoint?url=https://hyperpolymath.github.io/nextgen-particularity/badges/k9.json[K9 conformance,link="https://github.com/hyperpolymath/nextgen-particularity/actions/workflows/dogfood-gate.yml"]
+image:https://api.scorecard.dev/projects/github.com/hyperpolymath/nextgen-particularity/badge[OpenSSF Scorecard,link="https://scorecard.dev/viewer/?uri=github.com/hyperpolymath/nextgen-particularity"]
+image:https://sonarcloud.io/api/project_badges/measure?project=hyperpolymath_nextgen-particularity&metric=alert_status[SonarQube Quality Gate,link="https://sonarcloud.io/summary/new_code?id=hyperpolymath_nextgen-particularity"]
+image:https://archive.softwareheritage.org/badge/origin/https://github.com/hyperpolymath/nextgen-particularity/[Archived in Software Heritage,link="https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/hyperpolymath/nextgen-particularity"]
 
 // ── Provenance & ecosystem ──────────────────────────────────────────────────
-image:https://img.shields.io/badge/Idris-Inside-5E5086?logo=idris&logoColor=white[Idris Inside,link="https://github.com/hyperpolymath/proven"]
-image:https://img.shields.io/badge/Zig-Zero--overhead-F7A41D?logo=zig&logoColor=black[Zig Zero-overhead FFI,link="https://github.com/hyperpolymath/typed-wasm"]
-image:https://api.thegreenwebfoundation.org/greencheckimage/{{FORGE}}[Green Web,link="https://www.thegreenwebfoundation.org/green-web-check/?url={{FORGE}}"]
+image:https://api.thegreenwebfoundation.org/greencheckimage/github.com[Green Web,link="https://www.thegreenwebfoundation.org/green-web-check/?url=github.com"]
 
-{{PROJECT_DESCRIPTION}}
-
-[IMPORTANT]
-====
-*This file is a template.* You are reading `README.adoc` from the *RSR template repo*
-(or a freshly-cloned copy of it). Run `just repo-init` to replace every `{{PLACEHOLDER}}`
-token with your project's details, then delete this admonition. Until you do, the
-`{{...}}` markers below are intentional placeholders, not content.
-====
+Coordination and overview home of the trope-particularity family: joint roadmap, family map, and (later) cross-project proofs.
 
 == What this is
 
-A new repository scaffolded from the *Rhodium Standard Repository (RSR)* template:
-a batteries-included starting point that ships with CI/CD, machine-readable project
-metadata, an AI-agent gatekeeper protocol, a formally-typed ABI/FFI seam
-(Idris2 + Zig), container and reproducible-build scaffolding, and governance
-infrastructure — all wired and passing the RSR validators on day one.
+`nextgen-particularity` is the *coordination and overview home* of the
+*trope-particularity* family of repositories. It holds three things:
 
-Replace this section with a description of *your* project once initialised.
+* the *joint roadmap*, in link:docs/status/ROADMAP.adoc[`docs/status/ROADMAP.adoc`];
+* the *map of the family and its pipelines*, in
+  link:docs/architecture/FAMILY-MAP.adoc[`docs/architecture/FAMILY-MAP.adoc`];
+* later, *cross-project proofs*: obligations that span more than one repository
+  and so belong to none of them. There are none yet; see
+  link:docs/status/PROOF-STATUS.adoc[`docs/status/PROOF-STATUS.adoc`], which is
+  empty on purpose.
 
-== Quick start
+It holds *no* compiler, checker, language, store or application code. Each fact
+about another repository is a pointer to that repository, which decides it.
 
-[source,bash]
-----
-# 1. Create a repo from this template (or clone it), then from the repo root:
-mise trust                    # allow this repository's mise.toml (needed without a TTY)
-mise install                  # the toolchain, including the yq repo-init needs
-mise exec -- just repo-init   # interactive bootstrap: fills every {{PLACEHOLDER}}
+Coordination of this family was assigned here by the owner on 2026-12-02. Until
+the family's deeds are updated (see
+link:docs/campaigns/coordination-move/README.adoc[the coordination-move campaign]),
+some of them still name `trope-checker` or `standards` as coordinator.
 
-# 2. See the available tasks:
-mise exec -- just             # lists all phases (build, test, validate, audit, ...)
+== The family
 
-# 3. Check the repo still satisfies the RSR shape:
-mise exec -- just validate    # structure + metadata checks
-----
+[cols="2,1,3,2",options="header"]
+|===
+| Repository | Role | What it is | Status as read on 2026-12-02
 
-`mise exec --` puts the toolchain on `PATH` for that one command. Once mise is
-activated in your shell (`eval "$(mise activate bash)"`, or your shell's
-equivalent), plain `just` works and the prefix can be dropped.
+| https://github.com/hyperpolymath/trope-particularity-workbench[trope-particularity-workbench]
+| vocabulary (foundation)
+| The diagnostic vocabulary for property-instance individuation and loss: the nine effects, the residual, the use-model and the two verdicts; the trainer and the pipeline map. Documentation only.
+| specification
 
-`just repo-init` prompts for the project name, owner, author, licence contact, and the
-other values listed in `.machine_readable/ai/PLACEHOLDERS.adoc`, substitutes them
-across the tree, validates the result, and (if available) runs the `k9-svc` checks.
+| https://github.com/hyperpolymath/haec[haec]
+| language
+| A Turing-complete language whose type discipline is trope-particularity. It *produces* Trope IR; it does not decide verdicts.
+| design; no compiler yet (`compiler/` and `lsp/` are named future work)
+
+| https://github.com/hyperpolymath/trope-checker[trope-checker]
+| trust boundary
+| A pure function from language-neutral Trope IR to a sufficiency verdict (`p-sufficient` or `p-insufficient`, with a witness edge). Depends on nothing (HC-1).
+| alpha (its own statement); schema, Idris2 reference checker, Rust fast core and conformance suite reported green in its roadmap
+
+| https://github.com/hyperpolymath/vocarium[vocarium]
+| store
+| A trope database: a structured store of vokeable particulars.
+| experimental; the M1 `voc invoke` slice is implemented, the other operations and the M2 adapter are not
+
+| https://github.com/hyperpolymath/hermeneia[hermeneia]
+| query layer
+| A voking language for querying what a stored particular can become under a use; the query language for vocarium.
+| experimental; `invoke` is implemented end to end, the other six voke operations are refused as unimplemented
+
+| https://github.com/hyperpolymath/invariant-path[invariant-path]
+| bridge (cross-reference)
+| A claim-path debugger: traces what a claim means as it crosses domains and finds the crossings where the meaning changed. Handles type, trope and sortal claims. A type/trope bridge, referenced here and never merged.
+| see its README
+
+| https://github.com/hyperpolymath/trope-studio[trope-studio]
+| editors
+| Text and graph editors for the Trope IR, kept in sync over one model. Calls trope-checker's core compiled to WebAssembly; never re-implements the verdict.
+| new on 2026-12-02; design and experiment stage
+|===
+
+"Status as read" is what each repository's own README, roadmap or deed says on
+the date above. This repository did not run those repositories' tests, so the
+column is a pointer to their claims, not a verification of them.
+
+== The two chains
+
+These are quoted from the workbench's deed (`:chain`):
+
+Vocabulary track:: trope-particularity-workbench → haec → trope-checker (verdict).
+Store/query track:: haec → vocarium → hermeneia → trope-checker (verdict).
+
+trope-checker depends on nothing (HC-1). The workbench's
+https://hyperpolymath.github.io/trope-particularity-workbench/trope-particularity-map.svg[pipeline map]
+draws them; it is linked, not copied, because the owner has not ruled on moving it.
+The full family table, with each repository's relationship to the others, is in
+link:docs/architecture/FAMILY-MAP.adoc[`docs/architecture/FAMILY-MAP.adoc`].
+
+== What this is not
+
+* *a checker*: that is trope-checker.
+* *a language*: that is haec.
+* *a store*: that is vocarium.
+* *the query layer*: that is hermeneia.
+* *the vocabulary or the trainer*: that is trope-particularity-workbench.
+* *an editor*: that is trope-studio.
+* *nextgen-typing*: it coordinates the type pipeline. Type/trope bridges such as
+  invariant-path are cross-references, never merged.
+
+== Working here
+
+The repository was minted from `rsr-template-repo`, so its checks are the
+template's. `just validate` runs the structure and metadata checks;
+`just test && just quality` is the golden path recorded in the deed's anchor.
+Machine-readable identity, lineage, ecosystem and status are in
+link:nextgen-particularity_chora.deed[`nextgen-particularity_chora.deed`].
+`CLAUDE.md` is the entry point for AI agents.
 
 [[ai-install]]
 == AI-Assisted Installation (Recommended)
-
-=== Just say it
 
 Say this to any AI assistant that can read a URL and run commands (or give you
 commands to paste):
 
 [source,text]
 ----
-Create a new repository from https://github.com/hyperpolymath/rsr-template-repo
+Set up https://github.com/hyperpolymath/nextgen-particularity so I can work on it
 ----
 
-The URL is the key: it leads the assistant to
+The URL leads the assistant to
 link:docs/AI_INSTALLATION_GUIDE.adoc[`docs/AI_INSTALLATION_GUIDE.adoc`], the
-complete step-by-step recipe. The assistant checks your system, installs the
-prerequisites, instantiates the template with `just repo-init`, and verifies the
-result with `just doctor`.
+step-by-step recipe, and to `CLAUDE.md`. That guide is the RSR template's and
+is written for minting new repositories; for this repository only its
+prerequisites and `just doctor` steps apply. `./launcher.sh --ai-setup` (or
+`just ai-setup`) prints the line and the guide path.
 
-* "Set up rsr-template-repo so I can work on the template itself — https://github.com/hyperpolymath/rsr-template-repo"
-* `./launcher.sh --ai-setup` (or `just ai-setup`) prints the line and the guide path.
-
-=== What you will be asked
-
-. Your operating system (Linux, macOS, or Windows via WSL2).
-. The new project's name, owner, author and licence contact (the values listed in
-  `.machine_readable/ai/PLACEHOLDERS.adoc`).
-. To confirm the privacy notice below.
-
-=== Privacy and security
-
-[IMPORTANT]
-====
-Setting up rsr-template-repo clones this repository and installs its developer
-tools per-user with mise (no administrator rights, nothing sent anywhere).
-`just repo-init` rewrites files only inside the new checkout; it creates no
-remote repository and pushes nothing until you do.
-====
-
-=== Minting without a terminal
-
-Agents and CI can mint non-interactively: set `RSR_NON_INTERACTIVE=1` and pass
-the answers as environment variables named like the prompts' variables in
-`build/just/repo-init.just` (`PROJECT_NAME`, `REPO`, `OWNER`, `AUTHOR` and
-`AUTHOR_EMAIL` are required; any other answer left unset is blank or takes its
-default). Piping the answers to stdin in prompt order also works.
-
-=== Troubleshooting
-
-Run `just doctor`; each FAIL carries a code explained in
-link:docs/SETUP.adoc#troubleshooting[`docs/SETUP.adoc` §Troubleshooting], and
-`just heal` applies the automatic fixes. Prefer to do it yourself? The full
-manual route is link:docs/SETUP.adoc[`docs/SETUP.adoc`]; developers and
-maintainers can brief an AI with `just ai-warmup dev` / `just ai-warmup maintainer`.
-
-== What you get
-
-* *Machine-readable metadata* (`.machine_readable/descriptiles/`) — `STATE`, `META`,
-  `ECOSYSTEM`, `PLAYBOOK`, `AGENTIC`, `NEUROSYM`, `CLADE`, and `anchors/ANCHOR`,
-  in deed, so tools and agents can read the project's state and boundaries.
-* *AI gatekeeper protocol* — `rsr-template-repo_chora.deed` (the repo deed) is the
-  universal entry point that tells an AI agent how to work in this repo before it
-  touches anything; it carries the AI allocation policy and the ply directory tree.
-* *Typed ABI/FFI seam* — `src/interface/Abi/` (Idris2 type + layout proofs) over
-  `src/interface/ffi/` (Zig implementation), with generated C headers.
-* *CI/CD* — GitHub Actions for quality, security (CodeQL, Scorecard, secret
-  scanning), multi-forge mirroring, and RSR anti-pattern enforcement.
-* *Supply-chain & reproducibility* — container layering (stapeln), Guix shells,
-  SBOM, and signing hooks.
-* *Governance* — `GOVERNANCE.adoc`, `MAINTAINERS.adoc`, `.github/` community health
-  files, and a release `AUDIT.adoc` gate.
+Setup clones this repository and installs its developer tools per-user with
+mise (no administrator rights, nothing sent anywhere). Run `just doctor` to
+check the environment; each FAIL carries a code explained in
+link:docs/SETUP.adoc#troubleshooting[`docs/SETUP.adoc` §Troubleshooting].
+Developers and maintainers can brief an AI with `just ai-warmup dev` or
+`just ai-warmup maintainer`.
 
 == Governance badges
 
@@ -173,35 +181,6 @@ site; it is read back through the shields endpoint.
 The full operational contract - the exact state table, how API errors are
 classified, how concurrent publications are serialised, and how to repair a bad
 file - is in link:.github/workflows/README.adoc[`.github/workflows/README.adoc`].
-
-== Repository map
-
-The authoritative map is generated, so it cannot drift from the tree:
-link:docs/architecture/REPOSITORY-MAP.adoc[docs/architecture/REPOSITORY-MAP.adoc]
-(regenerate with `just repo-map`; CI fails if it is stale).
-
-The short version:
-
-[cols="1,3"]
-|===
-| Path | What lives there
-
-| `README.adoc`, `CLAUDE.md` | Start here - humans and AI agents respectively.
-| `src/`, `tests/`           | The code and its tests.
-| `docs/`                    | Human documentation, including the full map above.
-| `.machine_readable/`        | Manifests, contractiles and policies that tools read.
-| `build/`, `Justfile`       | Every task runs through `just`; phases live in `build/just/`.
-| `ci/`, `.github/`          | CI configuration; GitHub reads `.github/` and no other path.
-|===
-
-== Where to go next
-
-* link:docs/architecture/REPOSITORY-MAP.adoc[The repository map] — generated; what every directory is for.
-* link:docs/EXPLAINME.adoc[EXPLAINME] — the engineering deep-dive: how the pieces actually work.
-* link:docs/AFFIRMATION.adoc[AFFIRMATION] — the dated, signed honesty snapshot of the repo's true state.
-* link:docs/AUDIT.adoc[AUDIT] — the release audit gate.
-* link:docs/AI_INSTALLATION_GUIDE.adoc[AI installation guide] — for agents instantiating this template.
-* link:.machine_readable/ai/PLACEHOLDERS.adoc[PLACEHOLDERS] — the full placeholder reference.
 
 == Licence
 
