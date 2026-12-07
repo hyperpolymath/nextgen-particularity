@@ -1,0 +1,83 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= Campaign: move coordination to nextgen-particularity
+:toc:
+
+Prepared 2026-12-02. *Not applied.* The repositories below belong to other
+sessions; the owner applies the patches. Nothing here pushes to them.
+
+*Ruling (owner, 2026-12-02):* coordination of the trope-particularity family
+moves from `trope-checker` to this repository.
+
+*Rule used to pick repositories:* a patch is written for each family repository
+whose deed says `:coordination trope-checker`. The patch changes that one line to
+`:coordination nextgen-particularity`.
+
+== Reading (default branches, 2026-12-02)
+
+[cols="2,2,3,2",options="header"]
+|===
+| Repository | Commit read | Current coordination line | Patch
+
+| trope-particularity-workbench
+| `ae66b4afa768`
+| `trope-particularity-workbench_chora.deed` line 88: `             :coordination      trope-checker`
+| link:trope-particularity-workbench.patch[trope-particularity-workbench.patch]
+
+| trope-checker
+| `0dceab6`
+| `trope-checker_chora.deed` line 88: `             :coordination      standards`
+| none: the line does not say `trope-checker`
+
+| vocarium
+| `0dab846`
+| no `:coordination` field in its `(ecosystem)` clause
+| none
+
+| haec
+| `bc1beb5`
+| no chora deed; `.machine_readable/6a2/ECOSYSTEM.a2ml` line 19: `coordination = "standards"`
+| none: not a deed, and not `trope-checker`
+
+| hermeneia
+| `a36c866`
+| no chora deed; `.machine_readable/descriptiles/ECOSYSTEM.a2ml` line 25: `coordination = "vocarium"`
+| none: not a deed, and not `trope-checker`
+
+| invariant-path
+| `0c99a9d`
+| no chora deed and no coordination field found
+| none
+|===
+
+*Only one repository matches the rule.* The brief expected more, so the owner may
+want to widen the rule. The other lines are listed above so that nothing is
+guessed: they are `standards` (trope-checker, haec), `vocarium` (hermeneia) or
+absent. Whether those should also move to `nextgen-particularity` is the
+owner's decision; each would be a one-line change of the same kind, except that
+haec and hermeneia keep the field in a retired `.a2ml` file, which the estate
+no longer writes (CLAUDE.md: "A2ML is retired; never create or restore a
+`.a2ml` file"), so their change belongs to a deed migration.
+
+== Applying
+
+From a checkout of trope-particularity-workbench, on a branch:
+
+[source,bash]
+----
+git apply --check /path/to/docs/campaigns/coordination-move/trope-particularity-workbench.patch
+git apply /path/to/docs/campaigns/coordination-move/trope-particularity-workbench.patch
+----
+
+`git apply --check` was run against the workbench at `ae66b4afa768` on
+2026-12-02 and succeeded. The workbench's own gates were not run.
+
+The workbench's `(related …)` entries do not list `nextgen-particularity`. The
+patch does not add one; whether the family's deeds should list the coordinator
+as a related repository is for the owner.
+
+== Status (2026-12-07)
+
+Owner ruling: apply to the *workbench only*. The patch above was applied unchanged as draft PR
+https://github.com/hyperpolymath/trope-particularity-workbench/pull/86 (not merged here). No
+other family deed changes; the other readings in the table stand as recorded.
