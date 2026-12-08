@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= Handover 2026-12-08
+
+What was done in the initialisation of nextgen-particularity and trope-studio, and what waits.
+Facts are from the pull requests and checks read on 2026-12-08; nothing here is a new claim of proof.
+
+== Pull requests (all merged)
+
+[cols="2,3,3",options="header"]
+|===
+| PR | What | Note
+| nextgen-particularity#1 | repo-init, deed, README, family map, ROADMAP | merged
+| trope-studio#4 | repo-init, deed, README, rulings, Rust verification plan; removed the template's `src/interface` and `features/` | merged
+| trope-studio#5 | parent's PR (declares `experiments/`, retires the FFI string test) | merged
+| trope-studio#6 | finishes the interface removal (mise, MANIFEST, stale references, PROOF-NEEDS) | merged with red checks on its last head (`proven / verdict`, `bench-root_shape`, `estate-rules`, CI gate); not re-read since the merge
+| proven-cicd-and-workflows#226 | ci-gate profiles for both repos | merged; the list is the template's common set, not derived from finished runs
+|===
+
+== Owner actions still open
+
+. About description and topics on both repositories (the proxy refused writes; text in the 2026-12-02 report).
+. chora-registry entries for both repositories, then a `(clade ...)` clause if wanted.
+. Re-check trope-studio's CI on `main`, and the ci-gate profiles against real runs.
+. `mise lock` with a current mise for the `lychee` platform checksums in trope-studio.
+. `just quality` is red in trope-studio by design (N/A for docs); the template fix is with the parent session.
+. Commits were signed by the platform signer, not the owner's key; re-sign if verification is required.
+
+== Next steps
+
+The ROADMAP's "Handover 2026-12-02" section still holds the priority list (P1 holes first, then P2 to P4). Nothing was started on build threads 0 to 7.
+
+== Not done
+
+No wiki pages were written: no `.wiki` repository is attached to this session and BerryWiki was not used.

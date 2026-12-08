@@ -1146,7 +1146,7 @@
     (normalise :rules "action-pins self-name")
     ; Files a minted repo owns from birth are (paths :diverged …).
     (paths
-      :added ("docs/architecture/FAMILY-MAP.adoc" "docs/campaigns/coordination-move/README.adoc" "docs/campaigns/coordination-move/trope-particularity-workbench.patch")
+      :added ("docs/architecture/FAMILY-MAP.adoc" "docs/campaigns/coordination-move/README.adoc" "docs/campaigns/coordination-move/trope-particularity-workbench.patch" "docs/handover/2026-12-08.adoc")
       :removed ("archetypes/" "build/docs-seed/" "build/templates/" "rsr-template-repo_chora.deed")
       :diverged ("nextgen-particularity_chora.deed" ".machine_readable/coaptation/receipts/latest.toml" "README.adoc" "docs/status/ROADMAP.adoc" "CLAUDE.md" "docs/architecture/REPOSITORY-MAP.adoc")))
   ; provenance — what this repo was minted FROM. Written once, at mint,
