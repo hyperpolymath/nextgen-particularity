@@ -23,8 +23,8 @@ One-shot setup:
 
 [source,bash]
 ----
-git clone git@github.com:hyperpolymath/Nextgen Particularity.git
-cd Nextgen Particularity
+git clone https://github.com/hyperpolymath/nextgen-particularity.git
+cd nextgen-particularity
 just setup       # installs deps, sets up hooks
 just test        # runs the full test suite
 ----

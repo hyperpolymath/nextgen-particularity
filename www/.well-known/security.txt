@@ -10,5 +10,5 @@
 Contact: mailto:6759885+hyperpolymath@users.noreply.github.com
 Expires: 2026-12-31T23:59:59.000Z
 Preferred-Languages: en
-Canonical: https://github.com/hyperpolymath/nextgen-particularity/.well-known/security.txt
+Canonical: https://raw.githubusercontent.com/hyperpolymath/nextgen-particularity/HEAD/www/.well-known/security.txt
 Policy: https://github.com/hyperpolymath/nextgen-particularity/blob/main/.github/SECURITY.md
