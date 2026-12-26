@@ -78,7 +78,7 @@ verify-template:
     fi
 
     # Check for template defaults still present
-    if grep -q 'nextgen-particularity' Justfile 2>/dev/null; then
+    if grep -Eq '^[[:space:]]*(export[[:space:]]+)?project[[:space:]]*:=[[:space:]]*"rsr-''template-repo"[[:space:]]*(#.*)?$' Justfile 2>/dev/null; then
         echo "⚠ Justfile still references 'nextgen-particularity' — update project name"
         FOUND=1
     fi

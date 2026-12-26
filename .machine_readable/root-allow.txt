@@ -33,14 +33,8 @@
 
 # ─── Baseline: every RSR repo has these ──────────────────────────────────────
 README.adoc
-LICENSE.adoc               # the licence (MPL-2.0); renamed from LICENSE to the estate AsciiDoc format 2026-10-26
-?LICENSE                   # forge-facing copy of LICENSES/MPL-2.0.txt. Optional, not required:
-                           #   GitHub (and most forges) only detect LICENSE / LICENSE.md /
-                           #   LICENSE.txt to show the licence on the repo page, and readers
-                           #   follow that name. LICENSE.adoc above stays authoritative; this
-                           #   is a byte-identical copy of the REUSE text, not a second licence.
-                           #   Added 2026-10-30 — without it license-present failed and every
-                           #   minted repo's link:LICENSE[LICENSE] was a dead link.
+EXPLAINME.adoc              # engineering guide, published at the repository root
+LICENSE                    # the single canonical licence file (MPL-2.0); GitHub licence detection reads only this name, and a second licence file would drift
 LICENSES/                  # REUSE licence texts, dual-licence model (code MPL-2.0 / docs CC-BY-SA-4.0)
 CHANGELOG.adoc             # AsciiDoc is the estate-standard documentation format
 CITATION.cff               # citation metadata; GitHub reads it from the root of the default branch only
@@ -60,6 +54,7 @@ coordination.k9.ncl        # repo-local session binding (template-mandated)
 .cicd-hygiene-allow        # code-hygiene gate allowlist; template scaffolds are seams, not debt
 .gitmessage             # git commit template; wired by .github/hooks/install.sh (git config commit.template)
 .mailmap                   # git reads .mailmap from the worktree root only
+.shellcheckrc              # one declared shellcheck config for the whole repo (external-sources, SCRIPTDIR); shellcheck reads it only from the script's directory or a parent
 mise.toml                  # the toolchain: every tool at "latest" (PROVISIONING-STANDARD §4)
 mise.lock                  # makes "latest" concrete: version + per-platform checksum; mise reads it beside mise.toml
 .proven.toml               # the proven umbrella gate reads its manifest (schema proven/manifest/v1) from the repo root only: categories, N/A reasons, bench targets
@@ -105,3 +100,4 @@ tests/
 ?Cargo.toml                # rust-cli archetype: Cargo reads the package manifest from the package root only; the overlay mints it from Cargo.toml.in
 ?Cargo.lock                # rust-cli archetype: `just repo-init` generates it (cargo generate-lockfile) because the minted CI builds with --locked
 ?.uuid-v8-exempt        # scripts/check-uuid-v8.sh reads this exact root path: the negative-control tests that hold #u5 on purpose (owner-approved 2026-11-14)
+LICENSE.adoc               # repo-held licence page, present before the upgrade; its fate (keep or drop in favour of LICENSE) is the owner's decision, not the tooling's

@@ -85,6 +85,10 @@ predecessors did.
 | yes
 | the proven umbrella gate reads its manifest (schema proven/manifest/v1) from the repo root only: categories, N/A reasons, bench targets
 
+| `.shellcheckrc`
+| yes
+| one declared shellcheck config for the whole repo (external-sources, SCRIPTDIR); shellcheck reads it only from the script's directory or a parent
+
 | `.uuid-v8-exempt`
 | optional
 | scripts/check-uuid-v8.sh reads this exact root path: the negative-control tests that hold #u5 on purpose (owner-approved 2026-11-14)
@@ -109,17 +113,21 @@ predecessors did.
 | optional
 | estate docs gate (standards scripts/check-docs-presence.sh) requires CONTRIBUTING at the ROOT; this is the copy it verifies
 
+| `EXPLAINME.adoc`
+| yes
+| engineering guide, published at the repository root
+
 | `Justfile`
 | yes
 | thin; delegates phases to build/just/*.just
 
 | `LICENSE`
-| optional
-| forge-facing copy of LICENSES/MPL-2.0.txt. Optional, not required:
+| yes
+| the single canonical licence file (MPL-2.0); GitHub licence detection reads only this name, and a second licence file would drift
 
 | `LICENSE.adoc`
 | yes
-| the licence (MPL-2.0); renamed from LICENSE to the estate AsciiDoc format 2026-10-26
+| repo-held licence page, present before the upgrade; its fate (keep or drop in favour of LICENSE) is the owner's decision, not the tooling's
 
 | `LICENSES/`
 | yes
@@ -217,6 +225,7 @@ your own repo - but do not read their emptiness as neglect here.
 
 [cols="1"]
 |===
+| `.machine_readable/ai/`
 | `.machine_readable/bot_directives/`
 | `.machine_readable/descriptiles/anchors/`
 | `.machine_readable/scripts/verification/`
