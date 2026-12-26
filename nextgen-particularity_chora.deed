@@ -1163,6 +1163,7 @@
         ".github/workflows/release.yml"
         ".github/workflows/sonarqube.yml"
         ".machine_readable/coaptation/receipts/latest.toml"
+        ".machine_readable/root-allow.txt"
         "CLAUDE.md"
         "README.adoc"
         "docs/architecture/REPOSITORY-MAP.adoc"

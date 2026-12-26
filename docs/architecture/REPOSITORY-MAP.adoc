@@ -127,7 +127,7 @@ predecessors did.
 
 | `LICENSE.adoc`
 | yes
-| -
+| repo-held licence page, present before the upgrade; its fate (keep or drop in favour of LICENSE) is the owner's decision, not the tooling's
 
 | `LICENSES/`
 | yes
